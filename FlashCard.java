@@ -1,6 +1,5 @@
 import java.io.*;
 import java.util.*;
-
 public class FlashCard
 {
     public static void main(String[] args) throws IOException 
@@ -29,17 +28,109 @@ public class FlashCard
         //replace false with the appropriate method call
         while (!done)   // Reads the key/value pairs from the file and puts them into the map   
         {
-            key = info.next();  
-            value = info.next();
-            info.nextLine();
-            
-            //Add the <key, value> pair to the map
-            cards.put(key,value);
+            if(info.hasNext())
+            {
+                info.nextLine();
+                 key = info.next();  
+                value = info.next();
+                cards.put(key,value);
+            }
+            else
+            {
+                done = true;
+            }
+        }
+        info.close();
+        Scanner scan = new Scanner(System.in);
+        boolean playAgain = true;
+        String current = "";
+        while(playAgain)
+        {
+            boolean worked = false;
+            while(!worked)
+            {
+                 try
+                {
+                    System.out.println("Enter a String ");
+                    current = scan.next();
+                    worked = true;
+                }
+                catch (Exception E)
+                {
+                    System.out.println("That was not a string");
+                }
+            }
+           
+            if(current == null || !cards.containsKey(current))
+            {
+                System.out.println("No information available");
+                boolean b = false;
+                boolean wantToAdd = false;
+                String currKey = "";
+                while(!b)
+                {
+                    scan.nextLine();
+                    try
+                    {
+                        System.out.println("Do you want to add this key? Respond true/false ");
+                        wantToAdd = scan.nextBoolean();
+                        b = true;
+                    }
+                    catch(Exception e)
+                    {
+                        System.out.println("That was not true/false. Try again. ");
+                    }
+                }
+                b = false;
+                if(wantToAdd)
+                {
+                    while(!b)
+                    {
+                        try
+                        {
+                            System.out.println("Enter the value associated with the key " + current);
+                            currKey = scan.next();
+                            b = true;
+                        }
+                        catch(Exception e)
+                        {
+                            System.out.println("That was not a valid input ");
+                        }
+                    }
+                    cards.put(current, currKey);
+
+                }       
+            }
+            else
+            {
+                System.out.println(cards.get(current));
+            }
+
+            worked = false;
+            while(!worked)
+            {
+                scan.nextLine();
+                try
+                {
+                    System.out.println("Do you want to try again? true/false ");
+                    playAgain = scan.nextBoolean();
+                    worked = true;
+                }
+                catch(Exception e)
+                {
+                    System.out.println("That was not true or false");
+                }
+            }
             
         }
-
-        Scanner scan = new Scanner(System.in);
-        // Interact with user, getting keys and displaying value
-        
+    
+         scan.close();
+         PrintWriter writer = new PrintWriter(fileName);
+         writer.println(keyInfo + "#" + valueInfo);
+         for(Map.Entry<String,String> entry : cards.entrySet())
+         {
+            writer.println(entry.getKey() + "#" + entry.getValue());
+         }
+         writer.close();
     }
 } 
