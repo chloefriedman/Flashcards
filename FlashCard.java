@@ -41,6 +41,10 @@ public class FlashCard
             }
         }
         info.close();
+      
+} 
+public static void option1(HashMap<String,String> cards, String fileName, String keyInfo, String valueInfo) throws FileNotFoundException
+{
         Scanner scan = new Scanner(System.in);
         boolean playAgain = true;
         String current = "";
@@ -127,10 +131,31 @@ public class FlashCard
          scan.close();
          PrintWriter writer = new PrintWriter(fileName);
          writer.println(keyInfo + "#" + valueInfo);
+         //used safari to see implementation for traversing
          for(Map.Entry<String,String> entry : cards.entrySet())
          {
             writer.println(entry.getKey() + "#" + entry.getValue());
          }
          writer.close();
     }
-} 
+
+    public static void option2(HashMap<String,String> cards, String keyInfo, String valueInfo)
+    {
+        System.out.println("Time to do a practice quiz! I will give you a key of " + keyInfo + " and you will type the value associated with it that is " + valueInfo);
+        System.out.println("You will practice until you get 5 correct answers. Let's begin!");
+        int count = 0;
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> keys = new ArrayList<>();
+         for(Map.Entry<String,String> entry : cards.entrySet())
+         {
+            keys.add(entry.getKey());
+         }
+        while(count < 5)
+        {
+            try
+            {
+                System.out.println(cards.);
+            }
+        }
+    }
+}
